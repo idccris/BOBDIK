@@ -182,6 +182,21 @@ fn model_path_for_vosk(dir: &Path) -> Result<CString, String> {
     CString::new(dir.as_os_str().as_bytes()).map_err(|e| e.to_string())
 }
 
+#[cfg(all(test, windows))]
+mod windows_path_tests {
+    use super::*;
+
+    #[test]
+    fn loads_model_from_accented_directory() {
+        let Some(model) = std::env::var_os("BOBDIK_TEST_VOSK_MODEL") else { return };
+        let Some(library) = std::env::var_os("BOBDIK_TEST_VOSK_LIBRARY") else { return };
+        let model = PathBuf::from(model);
+        assert!(!model.to_string_lossy().is_ascii(), "test path must contain a non-ASCII character");
+        let loaded = VoskModel::load(&model, PathBuf::from(library)).expect("load model from accented path");
+        assert!(loaded.session().is_ok(), "create recognizer");
+    }
+}
+
 impl Drop for VoskModel {
     fn drop(&mut self) {
         // SAFETY: handle came from vosk_model_new; recognisers hold their own
