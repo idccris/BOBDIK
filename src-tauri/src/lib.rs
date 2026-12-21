@@ -432,18 +432,22 @@ fn theme(state: &App) -> Option<Theme> {
 }
 
 #[tauri::command]
-fn open_caption_window(app: AppHandle, state: Shared) -> Result<(), String> {
+async fn open_caption_window(app: AppHandle, state: Shared<'_>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("captions") {
         window.show().map_err(|e| e.to_string())?;
         return window.set_focus().map_err(|e| e.to_string());
     }
     let port = state.server.port().ok_or("O serviço de legendas ainda não está pronto.")?;
-    let url: url::Url = format!("http://127.0.0.1:{port}/overlay").parse().map_err(|e: url::ParseError| e.to_string())?;
-    WebviewWindowBuilder::new(&app, "captions", WebviewUrl::External(url))
+    WebviewWindowBuilder::new(&app, "captions", WebviewUrl::App("captions.html".into()))
         .title("BOBDIK — Legendas")
         .inner_size(780.0, 300.0)
+        .min_inner_size(380.0, 160.0)
         .always_on_top(true)
+        .decorations(false)
+        .shadow(false)
         .transparent(true)
+        .background_color(tauri::window::Color(0, 0, 0, 0))
+        .initialization_script(format!("window.BOBDIK_PORT = {port};"))
         .build().map_err(|e| e.to_string())?;
     Ok(())
 }
@@ -1265,6 +1269,7 @@ pub fn run() {
             Ok(())
         })
         .on_window_event(|window, event| {
+            if window.label() == "captions" { return; }
             // × parks the app in the tray rather than ending a live call,
             // unless that's switched off.
             if let WindowEvent::CloseRequested { api, .. } = event {

@@ -19,3 +19,10 @@ todo.md
 src-tauri/target/
 src-tauri/gen/
 src-tauri/.cargo/
+
+# Arquivos binarios usados para montar e testar o instalador.
+installer/payload/
+installer/BOBDIK-Instalador-Teste.exe
+installer/verificar-inicializador.vbs
+
+BOBDIK-Instalador-V1.exe

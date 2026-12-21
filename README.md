@@ -4,6 +4,10 @@ O BOBDIK é uma reestruturação do [ChatterLayer](https://github.com/ruptz/Chat
 
 **Status:** versão inicial para Windows. A interface está parcialmente traduzida para português. A precisão das legendas depende do modelo, do áudio e do computador; o modelo Vosk pequeno de português pode cometer erros consideráveis. O áudio só deve ser transcrito com conhecimento dos participantes.
 
+## Instalação no Windows
+
+O instalador do BOBDIK já inclui o aplicativo compilado, as bibliotecas de voz e o modelo Vosk PT-BR. Não é necessário instalar Rust, Node.js ou compilar o projeto para usar o instalador. No primeiro uso, cada pessoa precisa configurar seu próprio bot do Discord. Se o Microsoft WebView2 ainda não estiver instalado, o instalador fará essa etapa adicional e poderá precisar de internet. As instruções para gerar o instalador estão em [installer/README.md](installer/README.md).
+
 ## Uso
 
 1. Crie um bot no [Discord Developer Portal](https://discord.com/developers/applications), convide-o para o servidor com permissões de visualizar e conectar a canais de voz e guarde o token em segredo.
@@ -12,7 +16,7 @@ O BOBDIK é uma reestruturação do [ChatterLayer](https://github.com/ruptz/Chat
 
 O código do aplicativo usa o gerenciador de credenciais do sistema para guardar o token. Não inclua tokens, arquivos de configuração pessoais, modelos baixados ou conversas em repositórios públicos.
 
-## Modelo em português
+## Modelo em português (uso a partir do código-fonte)
 
 O catálogo herdado do ChatterLayer contém modelos em inglês. Para experimentar português, baixe o modelo [vosk-model-small-pt-0.3](https://alphacephei.com/vosk/models/vosk-model-small-pt-0.3.zip), descompacte-o e crie dentro da pasta do modelo um diretório vazio chamado `conf`. Crie também o arquivo `chatterlayer-model.json` com o conteúdo:
 
