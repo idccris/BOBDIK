@@ -6,8 +6,8 @@ use std::time::Duration;
 
 use serde_json::{Value, json};
 
-const OWNER_REPO: &str = "ruptz/ChatterLayer";
-pub const RELEASES_PAGE: &str = "https://github.com/ruptz/ChatterLayer/releases/latest";
+const OWNER_REPO: &str = "idccris/BOBDIK";
+pub const RELEASES_PAGE: &str = "https://github.com/idccris/BOBDIK/releases/latest";
 
 /// A courtesy check must never hold up a launch.
 const UPDATE_TIMEOUT: Duration = Duration::from_secs(6);

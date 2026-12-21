@@ -1381,7 +1381,7 @@ async function renderModelCatalog() {
         : '');
 
     const blurb = document.createElement('p');
-    blurb.textContent = m.engine === 'parakeet'
+    blurb.textContent = m.key === 'parakeet'
       ? 'Modelo em inglês. Para legendas em português, selecione o Vosk Português BR incluído no BOBDIK.'
       : m.blurb;
 
@@ -1552,10 +1552,10 @@ function syncFaderLabels() {
  * lamp when a newer release exists. Clicking it always opens the release page,
  * whatever state it's in.
  */
-function renderUpdate(_update) {
-  el.build.dataset.state = 'current';
-  el.buildVersion.textContent = 'V1';
-  el.build.title = 'BOBDIK — versão 1';
+function renderUpdate(update) {
+  el.build.dataset.state = update?.state || 'current';
+  el.buildVersion.textContent = `V${state.version || '1.1.0'}`;
+  el.build.title = `BOBDIK — versão ${state.version || '1.1.0'}`;
 }
 
 /**
@@ -1581,6 +1581,37 @@ async function refreshUpdate(announce = false) {
     log(`Couldn't check for updates: ${update.message}`, 'warn');
   }
 }
+
+$('update-now').addEventListener('click', async () => {
+  const button = $('update-now');
+  const status = $('update-status');
+  button.disabled = true;
+  status.textContent = 'Procurando atualizações no GitHub…';
+  try {
+    const update = await window.chatterlayer.checkUpdate({ force: true });
+    state.update = update;
+    renderUpdate(update);
+    if (update.state === 'current') {
+      status.textContent = `O BOBDIK V${state.version} já está atualizado.`;
+    } else if (update.state !== 'available') {
+      status.textContent = `Não foi possível verificar: ${update.message || 'tente novamente.'}`;
+    } else {
+      status.textContent = `Nova versão ${update.latest} disponível.`;
+      if (window.confirm(`A versão ${update.latest} está disponível. O BOBDIK será fechado e reaberto para instalar a atualização. Continuar?`)) {
+        status.textContent = 'Baixando a atualização…';
+        await window.chatterlayer.installUpdate();
+      }
+    }
+  } catch (err) {
+    status.textContent = `Não foi possível atualizar: ${err.message}`;
+  } finally {
+    button.disabled = false;
+  }
+});
+window.__TAURI__.event.listen('bobdik:update-progress', ({ payload }) => {
+  const pct = payload.total ? Math.floor(payload.received * 100 / payload.total) : 0;
+  $('update-status').textContent = `Baixando atualização… ${pct}%`;
+});
 
 // ---------------------------------------------------------- remote share --
 

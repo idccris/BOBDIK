@@ -13,6 +13,7 @@ mod meta;
 mod models;
 mod server;
 mod tunnel;
+mod updater;
 mod wordfilter;
 
 // Speech engines and the mic gate are shared with the other Layer apps.
@@ -1070,6 +1071,11 @@ async fn check_update(state: Shared<'_>, force: bool) -> Result<Value, String> {
 }
 
 #[tauri::command]
+async fn install_update(app: AppHandle) -> Result<(), String> {
+    updater::install(&app).await
+}
+
+#[tauri::command]
 fn copy(app: AppHandle, text: String) -> bool {
     app.clipboard().write_text(text).is_ok()
 }
@@ -1153,6 +1159,7 @@ pub fn run() {
             install_model,
             remove_model,
             check_update,
+            install_update,
             copy,
             open_external,
             reveal_config,

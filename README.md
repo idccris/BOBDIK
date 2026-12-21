@@ -8,6 +8,10 @@ O BOBDIK é uma reestruturação do [ChatterLayer](https://github.com/ruptz/Chat
 
 O instalador do BOBDIK já inclui o aplicativo compilado, as bibliotecas de voz e o modelo Vosk PT-BR. Não é necessário instalar Rust, Node.js ou compilar o projeto para usar o instalador. No primeiro uso, cada pessoa precisa configurar seu próprio bot do Discord. Se o Microsoft WebView2 ainda não estiver instalado, o instalador fará essa etapa adicional e poderá precisar de internet. As instruções para gerar o instalador estão em [installer/README.md](installer/README.md).
 
+O catálogo também oferece o [Parakeet V3 adaptado para português brasileiro](https://huggingface.co/alefiury/parakeet-tdt-v3-ptBR-30s-onnx), na variante int8. O download é separado, de aproximadamente 673 MB; o modelo é distribuído sob licença CC BY 4.0, com atribuição aos autores do modelo e à NVIDIA. Selecione-o após a instalação. A precisão e a velocidade dependem do computador, das vozes e da qualidade do áudio.
+
+Em Configurações, **Procurar atualizações** consulta a última release do repositório BOBDIK no GitHub. Após confirmação, baixa o instalador completo, verifica o tamanho e SHA-256 publicados pelo GitHub, fecha o app, instala na mesma pasta e o reabre. Os modelos adicionais e as configurações são mantidos. A versão do instalador não é assinada digitalmente; a conferência de hash verifica integridade em relação aos metadados do GitHub, e não equivale a uma assinatura independente.
+
 O mecanismo de voz inclui uma cópia de `layer-speech` do LayerKit (licença MIT) com ajuste para caminhos do Windows contendo acentos. Em computadores cuja página de código não represente os caracteres do caminho, instale o BOBDIK em uma pasta com nome simples, como `C:\Users\Public\BOBDIK`.
 
 ## Uso

@@ -50,6 +50,7 @@
     onModelProgress: (cb) => on('chatterlayer:modelProgress', cb),
 
     checkUpdate: (opts) => call('check_update', { force: Boolean(opts && opts.force) }),
+    installUpdate: () => call('install_update'),
 
     copy: (text) => call('copy', { text: text || '' }),
     openExternal: (url) => call('open_external', { url: String(url || '') }),

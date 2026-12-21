@@ -4,6 +4,8 @@ O instalador e para Windows 10 ou 11 de 64 bits. Ele copia o BOBDIK, o modelo Vo
 
 ## Montagem
 
+Antes de um lançamento, execute `node installer/definir-versao.cjs 1.2.3` na raiz do projeto, usando a versão desejada. O número aparece automaticamente no topo do aplicativo. Publique uma release com a tag `v1.2.3` e o instalador gerado chamado `BOBDIK-Instalador-V1.2.3.exe`: esses nomes são necessários para a atualização dentro do aplicativo.
+
 1. Compile o aplicativo conforme o README principal.
 2. Crie `installer/payload`, com `BOBDIK.exe`, `Iniciar BOBDIK.vbs`, `LICENSE-ChatterLayer.txt`, `LICENSE-Vosk-Modelo.txt`, `MicrosoftEdgeWebview2Setup.exe` e as pastas `vosk`, `onnxruntime` e `modelos/vosk-model-small-pt-0.3`. O arquivo VBS esta nesta pasta e o modelo e obtido no site do Vosk. `BOBDIK.exe` deve ser o binario atualizado com a janela de legendas transparente.
 3. Obtenha o instalador oficial do WebView2 da Microsoft e confirme sua assinatura antes de inclui-lo.
