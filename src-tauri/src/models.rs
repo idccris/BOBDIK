@@ -29,6 +29,14 @@ pub fn models_dir(data_dir: &Path) -> PathBuf {
     if let Some(dir) = std::env::var_os("CHATTERLAYER_MODELS_DIR") {
         return dir.into();
     }
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(parent) = exe.parent() {
+            let bundled = parent.join("modelos");
+            if identify(&bundled.join("vosk-model-small-pt-0.3")).is_some() {
+                return bundled;
+            }
+        }
+    }
     if cfg!(debug_assertions) {
         Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("models")
     } else {
@@ -50,8 +58,17 @@ pub fn list(models_dir: &Path) -> Vec<Model> {
 /// installed.
 pub fn resolve(models_dir: &Path, chosen: &str) -> Result<Model, String> {
     let env = std::env::var("CHATTERLAYER_MODEL").unwrap_or_default();
+    let bundled = models_dir.join("vosk-model-small-pt-0.3");
+    let bundled_model = identify(&bundled);
     for candidate in [env.as_str(), chosen] {
         if candidate.is_empty() || !Path::new(candidate).exists() {
+            continue;
+        }
+        // An old ChatterLayer setting may point to another installation.
+        // Keep explicit overrides, but only use saved selections from this
+        // installation when its Portuguese model is available.
+        if candidate == chosen && env.is_empty() && bundled_model.is_some()
+            && !list(models_dir).iter().any(|model| Path::new(&model.path) == Path::new(candidate)) {
             continue;
         }
         return identify(Path::new(candidate)).ok_or_else(|| {
@@ -60,6 +77,9 @@ pub fn resolve(models_dir: &Path, chosen: &str) -> Result<Model, String> {
                  Pick one from the Speech model panel."
             )
         });
+    }
+    if let Some(model) = bundled_model {
+        return Ok(model);
     }
     list(models_dir).into_iter().next().ok_or_else(|| {
         "No speech model installed yet. Download one from the Speech model panel.".to_string()

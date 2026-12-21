@@ -1228,7 +1228,8 @@ function renderModels() {
   }
   // An unset modelPath means "use the best installed", which is what the main
   // process already resolved into state.modelPath.
-  el.model.value = state.config.modelPath || state.modelPath || models[0].path;
+  const resolved = models.find((m) => m.path === state.modelPath);
+  el.model.value = resolved ? resolved.path : models[0].path;
   updateModelNote();
   // Covers install, remove, and every getState refresh — all of which can change
   // what is selected without anyone touching the dropdown.
@@ -1334,7 +1335,10 @@ async function renderModelCatalog() {
   suggestion = fetched.suggestion || null;
   el.modelList.replaceChildren();
 
-  const line = suggestionLine();
+  // The upstream recommendations are English-only; BOBDIK includes PT-BR.
+  const hasPortuguese = (state.models || []).some((m) =>
+    m.path && m.path.toLowerCase().includes('vosk-model-small-pt-0.3'));
+  const line = hasPortuguese ? null : suggestionLine();
   if (line) el.modelList.appendChild(line);
 
   let engine = null;
@@ -1353,7 +1357,7 @@ async function renderModelCatalog() {
     const li = document.createElement('li');
     li.className = `model-row${m.installed ? ' installed' : ''}`;
     // Lit along its edge like a live strip: the model the line above picked.
-    if (suggestion && m.key === suggestion.key) li.classList.add('suggested');
+    if (!hasPortuguese && suggestion && m.key === suggestion.key) li.classList.add('suggested');
     li.dataset.model = m.key;
 
     const info = document.createElement('div');
@@ -1361,7 +1365,7 @@ async function renderModelCatalog() {
 
     const title = document.createElement('strong');
     title.textContent = m.label;
-    if (m.recommended) {
+    if (m.recommended && m.engine !== 'parakeet') {
       const pill = document.createElement('span');
       pill.className = 'pill';
       pill.textContent =
@@ -1377,7 +1381,9 @@ async function renderModelCatalog() {
         : '');
 
     const blurb = document.createElement('p');
-    blurb.textContent = m.blurb;
+    blurb.textContent = m.engine === 'parakeet'
+      ? 'Modelo em inglês. Para legendas em português, selecione o Vosk Português BR incluído no BOBDIK.'
+      : m.blurb;
 
     info.append(title, size, blurb);
 
@@ -1429,7 +1435,8 @@ async function downloadModelRow(model, button) {
   } catch (err) {
     log(`Download failed: ${err.message}`, 'error');
     button.disabled = false;
-    button.textContent = 'Retry';
+    button.textContent = 'Tentar novamente';
+    button.title = `Não foi possível baixar: ${err.message}`;
   }
 }
 
