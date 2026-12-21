@@ -8,6 +8,8 @@ O BOBDIK é uma reestruturação do [ChatterLayer](https://github.com/ruptz/Chat
 
 O instalador do BOBDIK já inclui o aplicativo compilado, as bibliotecas de voz e o modelo Vosk PT-BR. Não é necessário instalar Rust, Node.js ou compilar o projeto para usar o instalador. No primeiro uso, cada pessoa precisa configurar seu próprio bot do Discord. Se o Microsoft WebView2 ainda não estiver instalado, o instalador fará essa etapa adicional e poderá precisar de internet. As instruções para gerar o instalador estão em [installer/README.md](installer/README.md).
 
+O mecanismo de voz inclui uma cópia de `layer-speech` do LayerKit (licença MIT) com ajuste para caminhos do Windows contendo acentos. Em computadores cuja página de código não represente os caracteres do caminho, instale o BOBDIK em uma pasta com nome simples, como `C:\Users\Public\BOBDIK`.
+
 ## Uso
 
 1. Crie um bot no [Discord Developer Portal](https://discord.com/developers/applications), convide-o para o servidor com permissões de visualizar e conectar a canais de voz e guarde o token em segredo.

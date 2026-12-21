@@ -31,7 +31,7 @@ futures-util = "0.3"
 serenity = { version = "0.12", default-features = false, features = ["client", "gateway", "model", "cache", "rustls_backend", "voice"] }
 songbird = { version = "0.6.1", features = ["receive"] }
 # Speech engines, mic gate and model discovery, shared with the other Layer apps.
-layer-speech = { git = "https://github.com/ruptz/LayerKit", tag = "v0.3.0" }
+layer-speech = { path = "vendor/layer-speech" }
 keyring = { version = "3", features = ["windows-native", "apple-native", "sync-secret-service", "crypto-rust"] }
 base64 = "0.22"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream", "json"] }

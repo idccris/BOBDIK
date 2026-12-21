@@ -3077,7 +3077,6 @@ dependencies = [
 [[package]]
 name = "layer-speech"
 version = "0.3.0"
-source = "git+https://github.com/ruptz/LayerKit?tag=v0.3.0#fa9bb9c8e23b06cc123d4ab192e30abe1bb1646c"
 dependencies = [
  "libloading 0.8.9",
  "ort",
