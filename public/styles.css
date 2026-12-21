@@ -1739,3 +1739,11 @@ input[type="color"]::-webkit-color-swatch {
   font-family: var(--mono);
   font-size: 13px;
 }
+/* Interface clara do BOBDIK; os controles internos do ChatterLayer continuam funcionais. */
+:root { color-scheme: light; --ground:#f7f7fb; --raised:#ffffff; --line:#e5e4ed; --hover:#f1effa; --text:#252338; --text-2:#686779; --text-3:#8e8c9b; --press:#7160d6; --on-press:#ffffff; --app:#7663df; --ok:#19835e; --warn:#936400; --bad:#bc3f45; }
+.titlebar,.toolbar,.statusbar { background:#fff; }
+.wordmark { color:#7563dc; letter-spacing:.08em; }
+.cell,.stage { background:#fff; }
+.cell__title { letter-spacing:-.02em; }
+.btn { border-radius:9px; }
+.tabs a[href="#sec-share"],.tabs a[href="#sec-filter"],#sec-share,#sec-filter,#whats-new,#setup,.statusbar__links { display:none !important; }

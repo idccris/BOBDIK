@@ -1545,25 +1545,10 @@ function syncFaderLabels() {
  * lamp when a newer release exists. Clicking it always opens the release page,
  * whatever state it's in.
  */
-function renderUpdate(update) {
-  const running = state.version ? `v${state.version}` : '—';
-
-  if (update && update.state === 'available' && update.latest) {
-    // Tags are cut as v1.2.3, but don't end up with "1.2.3 available" sitting
-    // next to a "v0.0.5" stamp if one ever isn't.
-    const tag = update.latest.startsWith('v') ? update.latest : `v${update.latest}`;
-    el.build.dataset.state = 'available';
-    el.buildVersion.textContent = `${tag} available`;
-    el.build.title = `You're on ${running} — click to open the release page.`;
-    return;
-  }
-
+function renderUpdate(_update) {
   el.build.dataset.state = 'current';
-  el.buildVersion.textContent = running;
-  el.build.title =
-    update && update.state === 'off'
-      ? 'Update checks are off. Click to open the release page.'
-      : 'Click to open the release page on GitHub.';
+  el.buildVersion.textContent = 'V1';
+  el.build.title = 'BOBDIK — versão 1';
 }
 
 /**
@@ -1865,7 +1850,7 @@ async function init() {
 
   // Deliberately not awaited: the window is usable before GitHub answers, and
   // the request gives up after six seconds either way.
-  refreshUpdate();
+  renderUpdate(null);
 }
 
 // ------------------------------------------------------------ listeners --
@@ -2267,10 +2252,8 @@ el.clearLog.addEventListener('click', () => el.log.replaceChildren());
 
 el.donate.addEventListener('click', () => window.chatterlayer.openExternal(KOFI_URL));
 
-el.build.addEventListener('click', () =>
-  window.chatterlayer.openExternal(
-    (state.update && state.update.url) || state.releasesUrl
-  )
+document.getElementById('ephemeros-site').addEventListener('click', () =>
+  window.chatterlayer.openExternal('https://ephemeros.com.br')
 );
 
 el.checkUpdates.addEventListener('change', async () => {

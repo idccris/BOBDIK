@@ -431,6 +431,23 @@ fn theme(state: &App) -> Option<Theme> {
     }
 }
 
+#[tauri::command]
+fn open_caption_window(app: AppHandle, state: Shared) -> Result<(), String> {
+    if let Some(window) = app.get_webview_window("captions") {
+        window.show().map_err(|e| e.to_string())?;
+        return window.set_focus().map_err(|e| e.to_string());
+    }
+    let port = state.server.port().ok_or("O serviço de legendas ainda não está pronto.")?;
+    let url: url::Url = format!("http://127.0.0.1:{port}/overlay").parse().map_err(|e: url::ParseError| e.to_string())?;
+    WebviewWindowBuilder::new(&app, "captions", WebviewUrl::External(url))
+        .title("BOBDIK — Legendas")
+        .inner_size(780.0, 300.0)
+        .always_on_top(true)
+        .transparent(true)
+        .build().map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 /// The stylesheet reads prefers-color-scheme, which follows the window's
 /// theme — so one call switches the whole window, live, and "Match system"
 /// keeps following Windows after that.
@@ -450,7 +467,7 @@ fn show_window(app: &AppHandle) {
     }
     let state = app.state::<Arc<App>>();
     let built = WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
-        .title("ChatterLayer")
+        .title("BOBDIK")
         .inner_size(1240.0, 860.0)
         .min_inner_size(980.0, 640.0)
         // The page draws its own title bar, like WidgetCake's.
@@ -1105,6 +1122,7 @@ pub fn run() {
                 .build(),
         )
         .invoke_handler(tauri::generate_handler![
+            open_caption_window,
             get_state,
             update_config,
             set_token,
