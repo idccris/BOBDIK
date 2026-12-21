@@ -6,7 +6,7 @@ Name "BOBDIK V1"
 !ifdef TESTE
 OutFile "BOBDIK-Instalador-Teste.exe"
 !else
-OutFile "..\BOBDIK-Instalador-V1.1.0.exe"
+OutFile "..\BOBDIK-Instalador-V1.2.0.exe"
 !endif
 InstallDir "$LOCALAPPDATA\Programs\BOBDIK"
 InstallDirRegKey HKCU "Software\Ephemeros\BOBDIK" "InstallDir"
@@ -73,7 +73,7 @@ Section "BOBDIK"
   WriteUninstaller "$INSTDIR\Desinstalar BOBDIK.exe"
   WriteRegStr HKCU "Software\Ephemeros\BOBDIK" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BOBDIK" "DisplayName" "BOBDIK"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BOBDIK" "DisplayVersion" "1.1.0"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BOBDIK" "DisplayVersion" "1.2.0"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BOBDIK" "Publisher" "Ephemeros"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BOBDIK" "UninstallString" '$\"$INSTDIR\Desinstalar BOBDIK.exe$\"'
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BOBDIK" "NoModify" 1

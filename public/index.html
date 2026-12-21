@@ -10,6 +10,15 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div class="welcome__card">
+        <img src="logo.png" alt="" class="welcome__logo" />
+        <p class="welcome__brand">BOBDIK</p>
+        <h1 id="welcome-title">Boas-vindas ao BOBDIK</h1>
+        <p>Acompanhe as conversas do Discord com legendas em tempo real, identificadas por participante.</p>
+        <button type="button" class="btn btn-primary welcome__start" id="welcome-start">Começar</button>
+      </div>
+    </div>
     <!-- The window has no system frame; this bar is the frame. -->
     <header class="titlebar" data-tauri-drag-region>
       <div class="brand" data-tauri-drag-region>
@@ -29,7 +38,7 @@
         <span id="build-version">&mdash;</span>
       </button>
 
-      <!-- About ChatterLayer itself rather than what goes on stream. -->
+      <!-- About BOBDIK itself rather than what goes on stream. -->
       <div class="settings">
         <button
           type="button"
@@ -254,10 +263,10 @@
               <label class="label" for="token">Discord bot token</label>
               <div class="input-row">
                 <input type="password" id="token" placeholder="Paste the bot token" autocomplete="off" spellcheck="false" />
-                <button type="button" class="btn btn-sm" id="toggle-token">Show</button>
+                <button type="button" class="btn btn-sm" id="toggle-token" hidden>Editar</button>
               </div>
               <p class="help" id="token-hint">Encrypted by your OS keystore.</p>
-              <button type="button" class="linky" id="bot-guide" title="Opens chatterlayer.com in your browser">
+              <button type="button" class="linky" id="bot-guide" title="Abre o portal do Discord no navegador">
                 How do I make a bot?
               </button>
             </div>
@@ -320,7 +329,7 @@
           </div>
           <div class="body">
             <h2 class="cell__title">Add it to OBS</h2>
-            <p class="cell__note">One URL, pasted into an OBS <em>Browser</em> source. The page is already transparent.</p>
+            <p class="cell__note">Ajuste a exibição e use a legenda de teste para conferir o resultado.</p>
 
             <div class="url">
               <code id="url-overlay">&mdash;</code>
@@ -373,10 +382,7 @@
                   <input type="checkbox" id="check-updates" />
                   Check for updates
                 </label>
-                <p class="help">
-                  Asks GitHub at launch whether a newer release exists. Nothing is
-                  downloaded. The only request ChatterLayer makes on its own.
-                </p>
+                <p class="help">Consulta o GitHub ao iniciar para verificar se existe uma versão mais recente.</p>
               </div>
               <button type="button" class="btn btn-sm btn-ghost" id="reveal">Show config file</button>
             </div>
@@ -445,25 +451,16 @@
                 <input type="color" id="style-color" title="Text colour" aria-label="Text colour" />
                 <button type="button" class="btn" id="fonts-folder">Fonts folder</button>
               </div>
-              <p class="help">
-                Type the name of any font installed on this PC. Fonts that aren&rsquo;t
-                installed, or that co-streamers don&rsquo;t have, go in the fonts folder
-                (.ttf, .otf, .woff, .woff2). The overlay serves them itself, and each
-                one&rsquo;s name is its file name without the extension.
-              </p>
+              <p class="help">Informe o nome de uma fonte instalada ou coloque arquivos de fonte na pasta de fontes.</p>
             </div>
 
             <details class="field custom-css">
               <summary class="label">Custom CSS</summary>
               <textarea id="style-css" rows="8" spellcheck="false" placeholder=".caption { border-radius: 0; }"></textarea>
               <p class="help">
-                Applied after everything above, so it wins. Each line is a
-                <code>.caption</code> holding <code>.speaker</code> and <code>.text</code>;
-                <code>.caption.partial</code> is text still being spoken, and
-                <code>.caption[data-user="&lt;Discord ID&gt;"]</code> picks out one person.
-                <code>--color</code> is the speaker&rsquo;s colour. Web fonts load with
-                <code>@import</code>, but only while OBS is online. A co-streamer can drop
-                yours by adding <code>&amp;css=0</code> to their link.
+                Essas regras personalizam as legendas após as opções acima.
+                Use <code>.caption</code>, <code>.speaker</code> e <code>.text</code>
+                para alterar os elementos da legenda.
               </p>
               <div class="actions">
                 <button type="button" class="btn btn-sm btn-ghost" id="style-reset">Reset style</button>
@@ -483,7 +480,7 @@
               Opens a Cloudflare tunnel so everyone co-streaming can point OBS at one
               link, instead of each running their own bot and speech model. Nothing
               leaves this PC until you press Start, and the tunnel is always closed
-              again when ChatterLayer starts.
+              again when BOBDIK starts.
             </p>
 
             <label class="check check--lead">

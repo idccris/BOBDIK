@@ -20,12 +20,12 @@
       "bytes": 41205931,
       "sha256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498",
       "label": "Vosk Small",
-      "note": "fastest, lowest accuracy",
+      "note": "mais rápido, menor precisão",
       "downloadMB": 40,
       "ramMB": 170,
       "perSpeakerMB": 12,
       "maxSpeakers": 7,
-      "blurb": "Lightest and fastest, and the lowest accuracy here."
+      "blurb": "Modelo leve em inglês."
     },
     {
       "key": "medium",
@@ -38,12 +38,12 @@
       "bytes": 130557655,
       "sha256": "d9838b4aaa82a75c4a17f5aca300eaca129aaab2a7cbf951bafbb500eb9c4334",
       "label": "Vosk Medium",
-      "note": "live word-by-word, no punctuation",
+      "note": "palavra por palavra, sem pontuação",
       "downloadMB": 128,
       "ramMB": 420,
       "perSpeakerMB": 51,
       "maxSpeakers": 7,
-      "blurb": "The best of the streaming models: captions appear word by word as someone talks, rather than a phrase at a time. Pick this over Moonshine if that immediacy matters more to you than punctuation and accuracy."
+      "blurb": "Modelo em inglês com legendas enquanto as palavras são ditas."
     },
     {
       "key": "large",
@@ -53,12 +53,12 @@
       "bytes": 1913365522,
       "md5": "228741ed058893e403dce60bdd659f42",
       "label": "Vosk Large",
-      "note": "high accuracy, heavy",
+      "note": "alta precisão, pesado",
       "downloadMB": 1800,
       "ramMB": 5000,
       "perSpeakerMB": 60,
       "maxSpeakers": 4,
-      "blurb": "High accuracy, trained mostly on read speech. Slow to load."
+      "blurb": "Modelo em inglês, mais pesado."
     },
     {
       "key": "best",
@@ -71,12 +71,12 @@
       "bytes": 2423807363,
       "md5": "db1202c15b40ea4b1ec27b85a90dffbe",
       "label": "Vosk Gigaspeech",
-      "note": "best Vosk accuracy, very heavy",
+      "note": "maior precisão Vosk, muito pesado",
       "downloadMB": 2300,
       "ramMB": 6800,
       "perSpeakerMB": 80,
       "maxSpeakers": 3,
-      "blurb": "Best Vosk accuracy, trained on conversational audio rather than audiobooks. Needs ~7 GB of RAM and about 16x the CPU of Vosk Small."
+      "blurb": "Modelo em inglês para conversas, com alto consumo de memória."
     },
     {
       "key": "moonshine-base",
@@ -86,13 +86,13 @@
       "engine": "moonshine",
       "dir": "moonshine-base-onnx",
       "label": "Moonshine Base",
-      "note": "recommended for lighter PCs",
+      "note": "recomendado para computadores mais simples",
       "downloadMB": 251,
       "ramMB": 550,
       "perSpeakerMB": 3,
       "maxSpeakers": 6,
       "recommended": "light",
-      "blurb": "Better accuracy than Vosk Medium, with punctuation, and the fastest here at about 150 ms per caption. Cost scales with the length of the phrase, so short replies are nearly free.",
+      "blurb": "Modelo em inglês com processamento rápido.",
       "files": [
         {
           "url": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/b1e9b6aae3c3c7298f10c3798393fdf38e8fbbad/onnx/encoder_model.onnx",
@@ -137,12 +137,12 @@
       "engine": "whisper",
       "dir": "whisper-tiny-en-onnx",
       "label": "Whisper Tiny",
-      "note": "quick, adds punctuation",
+      "note": "rápido, inclui pontuação",
       "downloadMB": 43,
       "ramMB": 420,
       "perSpeakerMB": 3,
       "maxSpeakers": 2,
-      "blurb": "Roughly Vosk Medium accuracy, with punctuation and casing. Slower than its size suggests: every Whisper caption pays for a padded 30-second window however short the phrase was.",
+      "blurb": "Modelo em inglês leve, com menor precisão.",
       "files": [
         {
           "url": "https://huggingface.co/Xenova/whisper-tiny.en/resolve/79fb389fc764e7c395bd330e9531d9d32ada7049/onnx/encoder_model_quantized.onnx",
@@ -190,12 +190,12 @@
       "engine": "whisper",
       "dir": "whisper-base-en-onnx",
       "label": "Whisper Base",
-      "note": "good accuracy with punctuation",
+      "note": "boa precisão com pontuação",
       "downloadMB": 79,
       "ramMB": 700,
       "perSpeakerMB": 3,
       "maxSpeakers": 1,
-      "blurb": "Good accuracy with punctuation and casing, but about a second per caption — Moonshine Base is more accurate and six times quicker.",
+      "blurb": "Modelo em inglês com pontuação.",
       "files": [
         {
           "url": "https://huggingface.co/Xenova/whisper-base.en/resolve/95bf40a508535962c6483ead40270b2e32267508/onnx/encoder_model_quantized.onnx",
@@ -240,12 +240,12 @@
       "engine": "whisper",
       "dir": "whisper-small-en-onnx",
       "label": "Whisper Small",
-      "note": "high accuracy, heavy on CPU",
+      "note": "alta precisão, exige processador",
       "downloadMB": 251,
       "ramMB": 1800,
       "perSpeakerMB": 3,
       "maxSpeakers": 1,
-      "blurb": "The most accurate Whisper here, and much the slowest: over 2 seconds per caption on a mid-range CPU.",
+      "blurb": "Modelo em inglês mais pesado.",
       "files": [
         {
           "url": "https://huggingface.co/Xenova/whisper-small.en/resolve/fa16a75f5d91e83ecb6a2ccb690f14d91ef00ca4/onnx/encoder_model_quantized.onnx",
@@ -293,13 +293,13 @@
       "engine": "parakeet",
       "dir": "parakeet-tdt-0.6b-v2-onnx",
       "label": "Parakeet TDT 0.6B",
-      "note": "best accuracy, recommended",
+      "note": "modelo em inglês",
       "downloadMB": 2513,
       "ramMB": 2600,
       "perSpeakerMB": 3,
       "maxSpeakers": 4,
       "recommended": "capable",
-      "blurb": "The most accurate model here, and quicker than its size suggests — about 290 ms per caption, because it transcribes only the phrase. Recommended for any PC with 16 GB of RAM: 2.5 GB of weights, loaded once and shared.",
+      "blurb": "Modelo Parakeet em inglês. Para português, escolha o Parakeet V3 Português BR.",
       "files": [
         {
           "url": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v2-onnx/resolve/adf8a747f5575a5305f17542fba5c695b2adea18/encoder-model.onnx",
@@ -380,6 +380,56 @@
           "as": "config.json",
           "bytes": 91,
           "sha256": "6a2577a06b9de8dc201d08722d2fe8b27c5ba13cd5386ed3cf1edaa8807e7102"
+        }
+      ]
+    },
+    {
+      "key": "whisper-turbo-ptbr",
+      "engine": "whisper",
+      "dir": "whisper-large-v3-turbo-ptbr",
+      "label": "Whisper Large V3 Turbo Português",
+      "note": "multilíngue, alto consumo",
+      "downloadMB": 1088,
+      "ramMB": 3000,
+      "perSpeakerMB": 10,
+      "maxSpeakers": 1,
+      "blurb": "Modelo multilíngue configurado para português. Pode ser lento em chamadas.",
+      "files": [
+        {
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo/resolve/360ebcde2559d60bb474678be3c1de9ef347d01a/onnx/encoder_model_quantized.onnx",
+          "as": "encoder_model.onnx",
+          "bytes": 644822195,
+          "sha256": "d2f853dc3254fdc0079f55dd4433ea716ac98ec5574d3b475f288f2a77cebba9"
+        },
+        {
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo/resolve/360ebcde2559d60bb474678be3c1de9ef347d01a/onnx/decoder_model_merged_quantized.onnx",
+          "as": "decoder_model_merged.onnx",
+          "bytes": 439936716,
+          "sha256": "61481bd3be3a445d5a4b9070e8f8b2c6cc4fbbbbdc9f0e7ed048a132b8b84e0d"
+        },
+        {
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo/resolve/360ebcde2559d60bb474678be3c1de9ef347d01a/config.json",
+          "as": "config.json",
+          "bytes": 1332,
+          "sha256": "35cd83669f75bc2867f3b3a4461850392d5e308cd6ea951c3700539883c28df1"
+        },
+        {
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo/resolve/360ebcde2559d60bb474678be3c1de9ef347d01a/generation_config.json",
+          "as": "generation_config.json",
+          "bytes": 3897,
+          "sha256": "16f95291d2f47c944d3c2b19390bba7965666555c1ea2a0bdc850d1fab45612f"
+        },
+        {
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo/resolve/360ebcde2559d60bb474678be3c1de9ef347d01a/preprocessor_config.json",
+          "as": "preprocessor_config.json",
+          "bytes": 340,
+          "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711"
+        },
+        {
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo/resolve/360ebcde2559d60bb474678be3c1de9ef347d01a/tokenizer.json",
+          "as": "tokenizer.json",
+          "bytes": 2480617,
+          "sha256": "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca"
         }
       ]
     }

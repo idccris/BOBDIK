@@ -117,7 +117,7 @@ const el = {
 };
 
 const KOFI_URL = 'https://ko-fi.com/ruptz';
-const BOT_GUIDE_URL = 'https://chatterlayer.com/#setup';
+const BOT_GUIDE_URL = 'https://discord.com/developers/applications';
 
 /** View Channel (1 << 10) + Connect (1 << 20). It never speaks, so no Speak. */
 const INVITE_PERMISSIONS = 1049600;
@@ -147,7 +147,7 @@ let state = {
   share: { enabled: false, running: false, busy: false, origin: '', url: '' },
   /** Running version and where to send someone who wants a newer one. */
   version: '',
-  releasesUrl: 'https://github.com/ruptz/ChatterLayer/releases/latest',
+  releasesUrl: 'https://github.com/ruptz/BOBDIK/releases/latest',
   update: null,
 };
 /** userId -> the monitor line currently showing that speaker's partial text. */
@@ -177,7 +177,38 @@ function setTally(lampState, text) {
   el.statusText.textContent = text;
 }
 
+function traduzirMensagem(message) {
+  message = String(message).replaceAll('ChatterLayer', 'BOBDIK');
+  const traducoes = [
+    [/^Enter your Discord bot token first\.$/, 'Informe primeiro o token do bot do Discord.'],
+    [/^The bot is not in any server with a voice channel yet\.$/, 'O bot ainda não está em um servidor com canal de voz.'],
+    [/^The bot can now reach (.+)\.$/, 'O bot pode acessar $1.'],
+    [/^Download failed: /, 'Falha no download: '],
+    [/^Vosk failed to load the model at /, 'O Vosk não conseguiu carregar o modelo em '],
+    [/^Could not find (.+), the Vosk runtime\./, 'Não foi possível encontrar a biblioteca de voz $1.'],
+    [/^Caption server on port (\d+)/, 'Serviço de legendas na porta $1'],
+    [/^Signed in as /, 'Conectado como '],
+    [/^Joined /, 'Conectado a '],
+    [/^Signing in to Discord…$/, 'Conectando ao Discord…'],
+    [/^No bot token provided\.$/, 'Informe o token do bot.'],
+    [/^Looking up channel (.+)…$/, 'Buscando o canal $1…'],
+    [/^Joining voice channel #(.+)…$/, 'Entrando no canal de voz #$1…'],
+    [/^Listening in #(.+)$/, 'Ouvindo no canal #$1'],
+    [/^Listening to your mic$/, 'Ouvindo seu microfone'],
+    [/^Capturing audio for (.+)$/, 'Captando áudio de $1'],
+    [/^Speech engine restarted\.$/, 'Mecanismo de voz reiniciado.'],
+    [/^Voice connection dropped — rejoining…$/, 'Conexão de voz caiu; tentando reconectar…'],
+    [/^Back in voice\.$/, 'Reconectado à chamada.'],
+    [/^Could not get back into voice — captions have stopped\.$/, 'Não foi possível reconectar à chamada. As legendas foram interrompidas.'],
+    [/^Stopped\.$/, 'Interrompido.'],
+    [/^Disconnected\.?$/, 'Desconectado.']
+  ];
+  for (const [pattern, replacement] of traducoes) message = message.replace(pattern, replacement);
+  return message;
+}
+
 function log(message, level = 'info') {
+  message = traduzirMensagem(message);
   const time = new Date().toLocaleTimeString();
   const line = document.createElement('span');
   if (level === 'error') line.className = 'err';
@@ -240,7 +271,7 @@ const saveOverlay = debounce(async () => {
   });
 });
 
-/** What Reset style puts back: the look ChatterLayer has always had. */
+/** What Reset style puts back: the look BOBDIK has always had. */
 const STYLE_DEFAULTS = {
   look: 'card',
   position: 'bottom',
@@ -327,7 +358,7 @@ async function savePort() {
 function renderAuth() {
   const d = state.discord;
   const set = (text, tone) => {
-    el.authNote.textContent = text;
+    el.authNote.textContent = traduzirMensagem(text);
     if (tone) el.authNote.dataset.state = tone;
     else el.authNote.removeAttribute('data-state');
   };
@@ -380,14 +411,14 @@ function placeholder(text) {
 }
 
 function renderGuilds() {
-  const guilds = state.discord.guilds || [];
+  const guilds = state.config && state.config.hasToken ? (state.discord.guilds || []) : [];
   el.guild.replaceChildren();
   renderInvite();
 
   if (!guilds.length) {
     const opt = placeholder('');
     opt.textContent =
-      state.discord.auth === 'signed-in' ? 'No servers with voice channels' : '—';
+      state.discord.auth === 'signed-in' ? 'Nenhum servidor com canal de voz' : 'SEU SERVIDOR AQUI';
     el.guild.appendChild(opt);
     el.guild.disabled = true;
     renderChannels();
@@ -472,7 +503,7 @@ function updateChannelNote() {
 
   const notes = [];
   // Joining a stage puts a bot in the audience, where it receives no audio at
-  // all. Without this note that failure looks like ChatterLayer being broken.
+  // all. Without this note that failure looks like BOBDIK being broken.
   if (c.stage) {
     notes.push(
       'Stage channel — the bot joins as audience and hears nothing until you invite it to speak.'
@@ -483,7 +514,7 @@ function updateChannelNote() {
 
   el.channelNote.textContent = notes.length
     ? notes.join(' ')
-    : 'ChatterLayer will join this channel and list everyone in it.';
+    : 'O BOBDIK entrará neste canal e mostrará os participantes.';
   if (notes.length) el.channelNote.dataset.state = 'working';
   else el.channelNote.removeAttribute('data-state');
 }
@@ -518,10 +549,10 @@ async function persistChannel() {
 // ---------------------------------------------------------------- source --
 
 const SOURCE_NOTES = {
-  discord: 'The people in a Discord voice call, heard through your bot.',
-  mic: 'This PC’s microphone only. Discord is never signed in to — nothing leaves this PC.',
+  discord: 'As pessoas na chamada do Discord serão ouvidas pelo seu bot.',
+  mic: 'Somente o microfone deste computador será usado.',
   both:
-    'The call, plus your own mic — so what you say while muted or off push-to-talk still gets captioned. Press “This is me” on your Discord row so you’re only captioned once.',
+    'O bot ouvirá a chamada e o microfone deste computador.',
 };
 
 const currentSource = () => (state.config && state.config.source) || 'discord';
@@ -541,7 +572,7 @@ function renderSource() {
     radio.disabled = state.running;
   }
   el.sourceNote.textContent = state.running
-    ? `${SOURCE_NOTES[source]} ${source === 'mic' ? 'Stop' : 'Disconnect'} to change it.`
+    ? `${SOURCE_NOTES[source]} Desconecte para alterar esta opção.`
     : SOURCE_NOTES[source];
   el.micField.hidden = !usesMic();
   el.start.textContent = source === 'mic' ? 'Start' : 'Connect';
@@ -623,7 +654,7 @@ async function startMic() {
   let ctx = null;
   try {
     if (!(await window.chatterlayer.micAccess())) {
-      throw new Error('access is turned off for ChatterLayer in System Settings → Privacy & Security → Microphone.');
+      throw new Error('access is turned off for BOBDIK in System Settings → Privacy & Security → Microphone.');
     }
     const wanted = state.config.mic.deviceId;
     try {
@@ -977,7 +1008,7 @@ function handleEvent(msg) {
         renderSource();
         el.start.disabled = true;
         el.stop.disabled = false;
-        log(msg.source === 'mic' ? msg.message : `Joined ${msg.guildName} / #${msg.channelName}`);
+        log(msg.source === 'mic' ? 'Microfone conectado.' : `Conectado a ${msg.guildName} / #${msg.channelName}`);
         showJoinedChannel(msg.channelId);
         syncMic();
       } else if (msg.state === 'error') {
@@ -1025,7 +1056,10 @@ function handleEvent(msg) {
       }
       // The main process saved the token before signing in with it. Without
       // this the field would forget there is one the moment it's emptied.
-      if (msg.state === 'signed-in' && state.config) state.config.hasToken = true;
+      if (msg.state === 'signed-in' && state.config) {
+        state.config.hasToken = true;
+        maskToken();
+      }
       renderAuth();
       renderGuilds();
       // A failed background sign-in is a nuisance, not a fault — the tally
@@ -1048,8 +1082,8 @@ function handleEvent(msg) {
       if (!msg.auto) {
         log(
           msg.guilds.length
-            ? `${msg.guilds.length} server${msg.guilds.length === 1 ? '' : 's'} with voice channels.`
-            : 'The bot is not in any server with a voice channel yet.'
+            ? `${msg.guilds.length} servidor(es) com canais de voz.`
+            : 'O bot ainda não está em nenhum servidor com canal de voz.'
         );
         return;
       }
@@ -1057,8 +1091,8 @@ function handleEvent(msg) {
       // announcement; a server arriving or leaving does.
       const had = new Set(before.map((g) => g.id));
       const has = new Set(msg.guilds.map((g) => g.id));
-      for (const g of msg.guilds) if (!had.has(g.id)) log(`The bot can now reach ${g.name}.`);
-      for (const g of before) if (!has.has(g.id)) log(`${g.name} is no longer in the server list.`);
+      for (const g of msg.guilds) if (!had.has(g.id)) log(`O bot pode acessar ${g.name}.`);
+      for (const g of before) if (!has.has(g.id)) log(`${g.name} não está mais na lista de servidores.`);
       return;
     }
 
@@ -1067,8 +1101,8 @@ function handleEvent(msg) {
       renderLive();
       log(
         msg.paused
-          ? 'Captions paused — still in the call, but nothing goes out. The overlay was cleared.'
-          : 'Captions resumed.',
+          ? 'Legendas pausadas. O bot continua na chamada.'
+          : 'Legendas retomadas.',
         msg.paused ? 'warn' : 'info'
       );
       return;
@@ -1088,13 +1122,12 @@ function handleEvent(msg) {
         setTally('linking', 'Loading model');
         // The large models take ~30s. Say so, or it reads as a freeze.
         log(
-          `Loading ${modelName(msg.modelPath)}… ` +
-            `(large models can take 30s or more)`
+          `Carregando ${modelName(msg.modelPath)}… Modelos grandes podem levar 30 segundos ou mais.`
         );
       } else if (msg.state === 'ready') {
         log(
-          `${msg.engineLabel} ready in ${msg.loadMs} ms` +
-            (msg.streaming ? '' : ' (transcribes complete phrases)')
+          `${msg.engineLabel} pronto em ${msg.loadMs} ms` +
+            (msg.streaming ? '' : ' (transcreve frases completas)')
         );
         state.loadedModel = msg.modelPath;
         renderModelPath();
@@ -1109,7 +1142,7 @@ function handleEvent(msg) {
         el.urlOverlay.textContent = msg.urls.overlay;
         setPreviewSource(msg.urls.overlay);
         el.port.value = msg.port;
-        log(`Caption server on port ${msg.port}`);
+        log(`Serviço de legendas na porta ${msg.port}.`);
       } else {
         log(msg.message, 'error');
       }
@@ -1375,15 +1408,26 @@ async function renderModelCatalog() {
 
     const size = document.createElement('small');
     size.textContent =
-      `${formatMB(m.downloadMB)} download · ~${formatMB(m.ramMB)} memory` +
+      `${formatMB(m.downloadMB)} para baixar · ~${formatMB(m.ramMB)} de memória` +
       (m.maxSpeakers
-        ? ` · ${m.maxSpeakers === 1 ? '1 speaker' : `up to ~${m.maxSpeakers} speakers`}`
+        ? ` · ${m.maxSpeakers === 1 ? '1 participante' : `até ~${m.maxSpeakers} participantes`}`
         : '');
 
     const blurb = document.createElement('p');
-    blurb.textContent = m.key === 'parakeet'
-      ? 'Modelo em inglês. Para legendas em português, selecione o Vosk Português BR incluído no BOBDIK.'
-      : m.blurb;
+    const descricoes = {
+      small: 'Modelo em inglês, leve e rápido, com menor precisão.',
+      medium: 'Modelo em inglês que exibe as palavras enquanto são ditas.',
+      large: 'Modelo em inglês mais preciso e pesado.',
+      gigaspeech: 'Modelo em inglês para conversas, com alto consumo de memória.',
+      parakeet: 'Modelo em inglês. Para português, use o Parakeet V3 Português BR.',
+      'parakeet-ptbr': 'Modelo avançado adaptado para português brasileiro. O download é separado.',
+      'whisper-tiny': 'Modelo em inglês leve, com precisão limitada.',
+      'whisper-base': 'Modelo em inglês com pontuação e letras maiúsculas.',
+      'whisper-small': 'Modelo em inglês mais preciso e mais lento.',
+      'whisper-turbo-ptbr': 'Modelo multilíngue configurado para português. Pode ser lento em chamadas.',
+      moonshine: 'Modelo em inglês para processamento rápido.'
+    };
+    blurb.textContent = descricoes[m.key] || 'Modelo de reconhecimento de voz.';
 
     info.append(title, size, blurb);
 
@@ -1424,16 +1468,16 @@ async function renderModelCatalog() {
 async function downloadModelRow(model, button) {
   button.disabled = true;
   button.textContent = 'Starting…';
-  log(`Downloading ${model.label} speech model (~${model.downloadMB} MB)…`);
+  log(`Baixando o modelo ${model.label} (aproximadamente ${model.downloadMB} MB)…`);
   try {
     await window.chatterlayer.installModel(model.key);
-    log(`${model.label} model installed.`);
+    log(`Modelo ${model.label} instalado.`);
     // Refresh both the picker and the catalogue.
     state = { ...state, ...(await window.chatterlayer.getState()) };
     renderModels();
     await renderModelCatalog();
   } catch (err) {
-    log(`Download failed: ${err.message}`, 'error');
+    log(`Falha no download: ${err.message}`, 'error');
     button.disabled = false;
     button.textContent = 'Tentar novamente';
     button.title = `Não foi possível baixar: ${err.message}`;
@@ -1443,7 +1487,7 @@ async function downloadModelRow(model, button) {
 async function removeModelRow(model) {
   try {
     await window.chatterlayer.removeModel(model.key);
-    log(`${model.label} model removed.`);
+    log(`Modelo ${model.label} removido.`);
     state = { ...state, ...(await window.chatterlayer.getState()) };
     renderModels();
     await renderModelCatalog();
@@ -1465,10 +1509,10 @@ function onModelProgress(p) {
     if (button) button.textContent = `${pct.toFixed(0)}%`;
   } else if (p.phase === 'verify') {
     bar.style.width = '100%';
-    if (button) button.textContent = 'Checking…';
+    if (button) button.textContent = 'Verificando…';
   } else if (p.phase === 'extract') {
     bar.style.width = '100%';
-    if (button) button.textContent = 'Unpacking…';
+    if (button) button.textContent = 'Extraindo…';
   } else if (p.phase === 'done' || p.phase === 'error') {
     bar.style.width = '0%';
   }
@@ -1487,9 +1531,7 @@ function updateModelNote() {
   // has arrived; renderModelCatalog() calls back in once it has.
   if (!(state.models || []).length) {
     const pick = suggestedModel();
-    el.modelNote.textContent =
-      'ChatterLayer needs a speech model before it can caption. ' +
-      (pick ? `${pick.label} suits this PC — download it below.` : 'Choose one below.');
+    el.modelNote.textContent = 'Escolha e baixe um modelo de voz para gerar legendas.';
     el.modelNote.classList.remove('warn');
     return;
   }
@@ -1499,22 +1541,22 @@ function updateModelNote() {
 
   const parts = [];
   if (model) {
-    parts.push(model.blurb);
-    parts.push(`~${formatMB(model.ramMB)} memory.`);
+    parts.push(model.key === 'parakeet-ptbr' ? 'Modelo avançado para português brasileiro.' : model.key === 'whisper-turbo-ptbr' ? 'Modelo multilíngue configurado para português.' : model.key === 'parakeet' ? 'Modelo em inglês.' : 'Modelo de reconhecimento de voz.');
+    parts.push(`Usa aproximadamente ${formatMB(model.ramMB)} de memória.`);
     if (model.maxSpeakers) {
       const live = state.members.filter((m) => m.selected).length;
       const limit =
-        model.maxSpeakers === 1 ? 'one speaker' : `about ${model.maxSpeakers} speakers`;
+        model.maxSpeakers === 1 ? 'uma pessoa' : `cerca de ${model.maxSpeakers} pessoas`;
       parts.push(
         live > model.maxSpeakers
-          ? `You have ${live} on — this model keeps up with ${limit}, so captions may lag.`
-          : `Comfortable with ${limit} at once.`
+          ? `Há ${live} pessoas ativas; com mais de ${limit}, as legendas podem atrasar.`
+          : `Recomendado para ${limit} ao mesmo tempo.`
       );
     }
   } else {
-    parts.push('Custom model.');
+    parts.push('Modelo personalizado.');
   }
-  if (state.running) parts.push('Reconnect to switch models.');
+  if (state.running) parts.push('Reconecte para trocar de modelo.');
 
   el.modelNote.textContent = parts.join(' ');
   el.modelNote.classList.toggle(
@@ -1574,7 +1616,7 @@ async function refreshUpdate(announce = false) {
   renderUpdate(update);
 
   if (update.state === 'available') {
-    log(`ChatterLayer ${update.latest} is out — you're on v${update.current}.`);
+    log(`BOBDIK ${update.latest} is out — you're on v${update.current}.`);
   } else if (announce && update.state === 'current') {
     log(`You're on the latest build (v${update.current}).`);
   } else if (announce && update.state === 'error') {
@@ -1783,7 +1825,7 @@ async function copyOverlayUrl() {
   const url = el.urlOverlay.textContent;
   if (!url || url === '—') return;
   await window.chatterlayer.copy(url);
-  log('Overlay URL copied — paste it into a Browser source in OBS.');
+  log('Endereço da janela de legendas copiado.');
 }
 
 // ------------------------------------------------------------- overlays --
@@ -1796,10 +1838,10 @@ async function copyOverlayUrl() {
 function renderOverlays() {
   const n = state.overlays.local;
   el.obsMeta.dataset.on = n ? '1' : '0';
-  el.obsMeta.textContent = !n ? 'OBS not connected' : n === 1 ? 'OBS connected' : `${n} sources connected`;
+  el.obsMeta.textContent = !n ? 'Nenhuma janela conectada' : n === 1 ? 'Janela conectada' : `${n} janelas conectadas`;
   el.obsMeta.title = n
-    ? 'A browser source on this PC is showing the overlay right now.'
-    : 'Nothing on this PC has the overlay open. Add the URL below to OBS as a Browser source.';
+    ? 'Uma janela de legendas está aberta neste computador.'
+    : 'Nenhuma janela de legendas está aberta neste computador.';
 }
 
 // ------------------------------------------------------------ what's new --
@@ -1884,7 +1926,7 @@ async function init() {
 
   renderMembers();
   renderUpdate(null);
-  log(`ChatterLayer v${state.version} ready.`);
+  log(`BOBDIK V${state.version} pronto.`);
 
   // Deliberately not awaited: the window is usable before GitHub answers, and
   // the request gives up after six seconds either way.
@@ -1894,24 +1936,23 @@ async function init() {
 // ------------------------------------------------------------ listeners --
 
 el.toggleToken.addEventListener('click', () => {
-  const showing = el.token.type === 'text';
-  el.token.type = showing ? 'password' : 'text';
-  el.toggleToken.textContent = showing ? 'Show' : 'Hide';
+  el.token.readOnly = false;
+  el.token.value = '';
+  delete el.token.dataset.masked;
+  el.token.placeholder = 'Cole o novo token do bot';
+  el.token.focus();
 });
 
 /** Stands in for a saved token, which never comes back to the renderer. */
 function maskToken() {
   el.token.value = '••••••••••••••••••••••••';
   el.token.dataset.masked = '1';
+  el.token.readOnly = true;
+  el.toggleToken.hidden = false;
+  el.toggleToken.textContent = 'Editar';
 }
 
 // Clear the mask on first edit so the placeholder is never saved as a token.
-el.token.addEventListener('focus', () => {
-  if (el.token.dataset.masked) {
-    el.token.value = '';
-    delete el.token.dataset.masked;
-  }
-});
 
 // Clicking in and back out without typing must not leave the field looking
 // wiped: the saved token is still there, so the dots come back.
@@ -1980,9 +2021,9 @@ el.source.addEventListener('change', async (e) => {
   renderSetup();
   log(
     {
-      discord: 'Source: the Discord call.',
-      mic: 'Source: your mic only. ChatterLayer won’t sign in to Discord for this.',
-      both: 'Source: the Discord call and your mic.',
+      discord: 'Fonte: chamada do Discord.',
+      mic: 'Fonte: somente o microfone deste computador.',
+      both: 'Fonte: chamada do Discord e seu microfone.',
     }[source]
   );
   // The launch sign-in was skipped while only the mic was in use; the pickers
@@ -2122,7 +2163,7 @@ el.whatsNewClose.addEventListener('click', () => {
 });
 el.whatsNewNotes.addEventListener('click', () =>
   window.chatterlayer.openExternal(
-    `https://github.com/ruptz/ChatterLayer/releases/tag/v${state.version}`
+    `https://github.com/idccris/BOBDIK/releases/tag/v${state.version}`
   )
 );
 el.whatsNewKofi.addEventListener('click', () => window.chatterlayer.openExternal(KOFI_URL));
@@ -2258,8 +2299,8 @@ el.closeToTray.addEventListener('change', async () => {
   });
   log(
     on
-      ? 'Closing the window will keep ChatterLayer running in the tray.'
-      : 'Closing the window will now quit ChatterLayer and end the call.'
+      ? 'O BOBDIK continuará aberto na bandeja ao fechar a janela.'
+      : 'Ao fechar a janela, o BOBDIK será encerrado e sairá da chamada.'
   );
 });
 
@@ -2274,8 +2315,8 @@ el.launchAtLogin.addEventListener('change', async () => {
   state.config = await window.chatterlayer.updateConfig({ startup: { atLogin: on } });
   log(
     on
-      ? 'ChatterLayer will start with the computer, in the tray, signed in and waiting.'
-      : 'ChatterLayer will no longer start with the computer.'
+      ? 'O BOBDIK iniciará junto com o computador.'
+      : 'O BOBDIK não iniciará mais com o computador.'
   );
 });
 
@@ -2305,7 +2346,7 @@ el.checkUpdates.addEventListener('change', async () => {
   } else {
     state.update = { state: 'off' };
     renderUpdate(state.update);
-    log('Update checks off — ChatterLayer now makes no requests of its own.');
+    log('A verificação automática de atualizações foi desativada.');
   }
 });
 

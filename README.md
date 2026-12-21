@@ -10,6 +10,8 @@ O instalador do BOBDIK já inclui o aplicativo compilado, as bibliotecas de voz 
 
 O catálogo também oferece o [Parakeet V3 adaptado para português brasileiro](https://huggingface.co/alefiury/parakeet-tdt-v3-ptBR-30s-onnx), na variante int8. O download é separado, de aproximadamente 673 MB; o modelo é distribuído sob licença CC BY 4.0, com atribuição aos autores do modelo e à NVIDIA. Selecione-o após a instalação. A precisão e a velocidade dependem do computador, das vozes e da qualidade do áudio.
 
+O [Whisper Large V3 Turbo](https://huggingface.co/openai/whisper-large-v3-turbo) também está disponível para português com download separado de aproximadamente 1,1 GB. Por processar trechos completos, pode produzir legendas mais lentas. O modelo é distribuído sob licença MIT; a versão ONNX vem de `onnx-community/whisper-large-v3-turbo`.
+
 Em Configurações, **Procurar atualizações** consulta a última release do repositório BOBDIK no GitHub. Após confirmação, baixa o instalador completo, verifica o tamanho e SHA-256 publicados pelo GitHub, fecha o app, instala na mesma pasta e o reabre. Os modelos adicionais e as configurações são mantidos. A versão do instalador não é assinada digitalmente; a conferência de hash verifica integridade em relação aos metadados do GitHub, e não equivale a uma assinatura independente.
 
 O mecanismo de voz inclui uma cópia de `layer-speech` do LayerKit (licença MIT) com ajuste para caminhos do Windows contendo acentos. Em computadores cuja página de código não represente os caracteres do caminho, instale o BOBDIK em uma pasta com nome simples, como `C:\Users\Public\BOBDIK`.

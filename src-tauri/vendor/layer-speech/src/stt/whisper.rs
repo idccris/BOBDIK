@@ -106,7 +106,15 @@ impl Whisper {
             }
             start[pos] = Some(id);
         }
-        let start_ids: Vec<i64> = start.into_iter().flatten().collect();
+        let mut start_ids: Vec<i64> = start.into_iter().flatten().collect();
+        // Multilingual Whisper exports leave the language token unspecified.
+        // The BOBDIK PT-BR catalogue entry explicitly transcribes Portuguese.
+        if dir.file_name().is_some_and(|n| n == "whisper-large-v3-turbo-ptbr") {
+            let pt = gen_cfg["lang_to_id"]["<|pt|>"].as_i64().ok_or("Whisper: idioma português não encontrado")?;
+            let task = gen_cfg["task_to_id"]["transcribe"].as_i64().ok_or("Whisper: modo de transcrição ausente")?;
+            let no_ts = gen_cfg["no_timestamps_token_id"].as_i64().ok_or("Whisper: configuração de tempo ausente")?;
+            start_ids = vec![start_ids[0], pt, task, no_ts];
+        }
 
         let suppress_src = if gen_cfg["suppress_tokens"].is_array() { &gen_cfg["suppress_tokens"] } else { &config["suppress_tokens"] };
         let mut suppress: HashSet<usize> = ids(suppress_src).collect();

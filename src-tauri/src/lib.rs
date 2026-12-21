@@ -49,9 +49,9 @@ const QUIT: &str = "--quit";
 /// Lines for "Send test caption", taken in turn. Different lengths on purpose:
 /// pressing it a few times shows wrapping and Max lines.
 const TEST_LINES: [&str; 3] = [
-    "This is a test caption from ChatterLayer.",
-    "Captions wrap like this when somebody keeps talking for a while without stopping for breath.",
-    "Size and place the browser source in OBS until this looks right.",
+    "Esta é uma legenda de teste do BOBDIK.",
+    "As legendas aparecem assim quando alguém continua falando por mais tempo.",
+    "Ajuste a posição da janela de legendas como preferir.",
 ];
 
 struct App {
@@ -274,12 +274,12 @@ fn relay(app: &AppHandle, msg: Value) {
 fn status_label(state: &App) -> String {
     let (lamp, speakers) = *state.tray_status.lock().unwrap();
     match lamp {
-        "onair" if state.paused.load(Ordering::SeqCst) => "Paused — nothing is going out".into(),
-        "onair" if speakers > 0 => format!("On air — {speakers} on"),
-        "onair" => "On air — nobody switched on".into(),
-        "linking" => "Connecting…".into(),
-        "fault" => "Fault — open the window".into(),
-        _ => "Standby".into(),
+        "onair" if state.paused.load(Ordering::SeqCst) => "Legendas pausadas".into(),
+        "onair" if speakers > 0 => format!("Conectado — {speakers} participantes ativos"),
+        "onair" => "Conectado — nenhum participante ativo".into(),
+        "linking" => "Conectando…".into(),
+        "fault" => "Erro — abra a janela".into(),
+        _ => "Em espera".into(),
     }
 }
 
@@ -293,17 +293,17 @@ fn render_tray(app: &AppHandle) {
     let paused = state.paused.load(Ordering::SeqCst);
     let build = || -> tauri::Result<Menu<tauri::Wry>> {
         let status = MenuItem::with_id(app, "status", &label, false, None::<&str>)?;
-        let show = MenuItem::with_id(app, "show", "Show ChatterLayer", true, None::<&str>)?;
-        let pause = MenuItem::with_id(app, "pause", if paused { "Resume captions" } else { "Pause captions" }, running, None::<&str>)?;
-        let stop = MenuItem::with_id(app, "disconnect", "Disconnect", running, None::<&str>)?;
-        let quit = MenuItem::with_id(app, "quit", "Quit ChatterLayer", true, None::<&str>)?;
+        let show = MenuItem::with_id(app, "show", "Abrir BOBDIK", true, None::<&str>)?;
+        let pause = MenuItem::with_id(app, "pause", if paused { "Retomar legendas" } else { "Pausar legendas" }, running, None::<&str>)?;
+        let stop = MenuItem::with_id(app, "disconnect", "Desconectar", running, None::<&str>)?;
+        let quit = MenuItem::with_id(app, "quit", "Sair do BOBDIK", true, None::<&str>)?;
         let sep = || PredefinedMenuItem::separator(app);
         Menu::with_items(app, &[&status, &sep()?, &show, &pause, &stop, &sep()?, &quit])
     };
     if let Ok(menu) = build() {
         let _ = tray.set_menu(Some(menu));
     }
-    let _ = tray.set_tooltip(Some(format!("ChatterLayer — {label}")));
+    let _ = tray.set_tooltip(Some(format!("BOBDIK — {label}")));
 }
 
 fn build_tray(app: &AppHandle) -> tauri::Result<()> {
@@ -1190,7 +1190,7 @@ pub fn run() {
                 config.update(json!({ "lastSeenVersion": version }));
             }
             layer_speech::init(layer_speech::App {
-                name: "ChatterLayer",
+                name: "BOBDIK",
                 env_prefix: "CHATTERLAYER",
                 dev_vendor: Some(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("vendor")),
             });

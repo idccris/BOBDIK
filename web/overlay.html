@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>ChatterLayer Overlay</title>
+    <title>Legendas BOBDIK</title>
     <style>
       /* ChatterLayer - OBS browser source overlay
          Background MUST stay fully transparent so OBS composites it over the
@@ -142,7 +142,7 @@
   </head>
   <body>
     <div id="stage"></div>
-    <div id="offline">ChatterLayer: connecting…</div>
+    <div id="offline">BOBDIK: conectando…</div>
 
     <script>
       (() => {
@@ -295,9 +295,9 @@
         }
 
         const SAMPLES = [
-          { userId: 'sample-1', username: 'Sam', color: '#4ecdc4', text: 'Okay, that boss fight was way harder than it looked.', isFinal: true },
-          { userId: 'sample-2', username: 'Mira', color: '#ff8a5c', text: 'You say that every single time we get to this part.', isFinal: true },
-          { userId: 'sample-3', username: 'Jonah', color: '#c792ea', text: 'Wait, which way is the', isFinal: false },
+          { userId: 'sample-1', username: 'Ana', color: '#4ecdc4', text: 'Essa parte foi mais difícil do que eu esperava.', isFinal: true },
+          { userId: 'sample-2', username: 'Rafa', color: '#ff8a5c', text: 'Concordo! Mas conseguimos passar juntos.', isFinal: true },
+          { userId: 'sample-3', username: 'Léo', color: '#c792ea', text: 'Agora vamos para o próximo', isFinal: false },
         ];
 
         /** The preview's fixed lines, rebuilt whenever the style changes. */
@@ -399,7 +399,7 @@
           if (location.protocol !== 'https:' && !isLocalHost()) {
             offline.classList.remove('hide');
             offline.textContent =
-              'ChatterLayer: refusing to send the access key over an insecure connection — use the https:// link.';
+              'BOBDIK: conexão insegura. Use o endereço https://.';
             return;
           }
 
@@ -460,11 +460,11 @@
             // worse than saying what happened.
             if (event.code === 4401) {
               offline.textContent =
-                'ChatterLayer: this link’s access key was revoked — ask the host for a new one.';
+                'BOBDIK: a chave deste link foi revogada. Solicite um novo link.';
               return;
             }
 
-            offline.textContent = 'ChatterLayer: reconnecting…';
+            offline.textContent = 'BOBDIK: reconectando…';
             // Back off gently, but keep retrying forever — OBS sources are
             // often loaded before the app is running.
             retry = Math.min(retry + 1, 10);

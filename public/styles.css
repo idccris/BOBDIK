@@ -13,6 +13,13 @@
    amber and red are state only. */
 
 @font-face {
+  font-family: "Sora";
+  src: url("fonts/sora.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Archivo";
   src: url("fonts/archivo.woff2") format("woff2-variations");
   font-weight: 100 900;
@@ -1747,3 +1754,13 @@ input[type="color"]::-webkit-color-swatch {
 .cell__title { letter-spacing:-.02em; }
 .btn { border-radius:9px; }
 .tabs a[href="#sec-share"],.tabs a[href="#sec-filter"],#sec-share,#sec-filter,#whats-new,#setup,.statusbar__links { display:none !important; }
+:root { --font:"Sora", "Segoe UI", sans-serif; --mono:"Sora", "Segoe UI", sans-serif; }
+#model-path { display:none; }
+.welcome { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; background:#f7f7fb; padding:24px; }
+.welcome__card { max-width:480px; text-align:center; padding:44px; border:1px solid #e5e4ed; border-radius:24px; background:#fff; box-shadow:0 20px 60px #29224812; }
+.welcome__logo { width:112px; height:112px; object-fit:contain; }
+.welcome__brand { color:#7563dc; font-weight:800; letter-spacing:.15em; }
+.welcome__card h1 { color:#252338; font-size:27px; margin:16px 0 10px; }
+.welcome__card > p:not(.welcome__brand) { color:#686779; line-height:1.65; }
+.welcome__start { min-width:180px; margin-top:20px; }
+body, button, input, select, textarea { font-family:"Sora", "Segoe UI", sans-serif; }
