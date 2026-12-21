@@ -433,24 +433,32 @@ fn theme(state: &App) -> Option<Theme> {
 }
 
 #[tauri::command]
-async fn open_caption_window(app: AppHandle, state: Shared<'_>) -> Result<(), String> {
+async fn toggle_caption_window(app: AppHandle, state: Shared<'_>) -> Result<bool, String> {
     if let Some(window) = app.get_webview_window("captions") {
-        window.show().map_err(|e| e.to_string())?;
-        return window.set_focus().map_err(|e| e.to_string());
+        window.close().map_err(|e| e.to_string())?;
+        return Ok(false);
     }
     let port = state.server.port().ok_or("O serviço de legendas ainda não está pronto.")?;
-    WebviewWindowBuilder::new(&app, "captions", WebviewUrl::App("captions.html".into()))
+    let window = WebviewWindowBuilder::new(&app, "captions", WebviewUrl::App("captions.html".into()))
         .title("BOBDIK — Legendas")
         .inner_size(780.0, 300.0)
         .min_inner_size(380.0, 160.0)
         .always_on_top(true)
+        .focusable(false)
+        .focused(false)
+        .visible(false)
         .decorations(false)
         .shadow(false)
         .transparent(true)
         .background_color(tauri::window::Color(0, 0, 0, 0))
         .initialization_script(format!("window.BOBDIK_PORT = {port};"))
         .build().map_err(|e| e.to_string())?;
-    Ok(())
+    if let Err(e) = window.set_ignore_cursor_events(true) {
+        let _ = window.close();
+        return Err(format!("Não foi possível ativar os cliques através das legendas: {e}"));
+    }
+    window.show().map_err(|e| e.to_string())?;
+    Ok(true)
 }
 
 /// The stylesheet reads prefers-color-scheme, which follows the window's
@@ -1132,7 +1140,7 @@ pub fn run() {
                 .build(),
         )
         .invoke_handler(tauri::generate_handler![
-            open_caption_window,
+            toggle_caption_window,
             get_state,
             update_config,
             set_token,

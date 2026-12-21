@@ -1176,6 +1176,20 @@ input[type="range"]::-webkit-slider-thumb {
   font-weight: 700;
 }
 
+.model-info .pill {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 7px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e6eee1;
+  color: #405c35;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+.model-row[data-model="parakeet-ptbr"] { box-shadow: inset 3px 0 0 #607553; }
+
 .model-info small {
   display: block;
   margin-top: 2px;
@@ -1747,20 +1761,20 @@ input[type="color"]::-webkit-color-swatch {
   font-size: 13px;
 }
 /* Interface clara do BOBDIK; os controles internos do ChatterLayer continuam funcionais. */
-:root { color-scheme: light; --ground:#f7f7fb; --raised:#ffffff; --line:#e5e4ed; --hover:#f1effa; --text:#252338; --text-2:#686779; --text-3:#8e8c9b; --press:#7160d6; --on-press:#ffffff; --app:#7663df; --ok:#19835e; --warn:#936400; --bad:#bc3f45; }
+:root { color-scheme: light; --ground:#f6f7f4; --raised:#ffffff; --line:#e1e6df; --hover:#eef2eb; --text:#273126; --text-2:#646e61; --text-3:#899287; --press:#607553; --on-press:#ffffff; --app:#607553; --ok:#19835e; --warn:#936400; --bad:#bc3f45; }
 .titlebar,.toolbar,.statusbar { background:#fff; }
-.wordmark { color:#7563dc; letter-spacing:.08em; }
+.wordmark { color:#607553; letter-spacing:.08em; }
 .cell,.stage { background:#fff; }
 .cell__title { letter-spacing:-.02em; }
 .btn { border-radius:9px; }
 .tabs a[href="#sec-share"],.tabs a[href="#sec-filter"],#sec-share,#sec-filter,#whats-new,#setup,.statusbar__links { display:none !important; }
 :root { --font:"Sora", "Segoe UI", sans-serif; --mono:"Sora", "Segoe UI", sans-serif; }
 #model-path { display:none; }
-.welcome { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; background:#f7f7fb; padding:24px; }
-.welcome__card { max-width:480px; text-align:center; padding:44px; border:1px solid #e5e4ed; border-radius:24px; background:#fff; box-shadow:0 20px 60px #29224812; }
+.welcome { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; background:#f6f7f4; padding:24px; }
+.welcome__card { max-width:480px; text-align:center; padding:44px; border:1px solid #e1e6df; border-radius:24px; background:#fff; box-shadow:0 20px 60px #28352512; }
 .welcome__logo { width:112px; height:112px; object-fit:contain; }
-.welcome__brand { color:#7563dc; font-weight:800; letter-spacing:.15em; }
-.welcome__card h1 { color:#252338; font-size:27px; margin:16px 0 10px; }
-.welcome__card > p:not(.welcome__brand) { color:#686779; line-height:1.65; }
+.welcome__brand { color:#607553; font-weight:800; letter-spacing:.15em; }
+.welcome__card h1 { color:#273126; font-size:27px; margin:16px 0 10px; }
+.welcome__card > p:not(.welcome__brand) { color:#646e61; line-height:1.65; }
 .welcome__start { min-width:180px; margin-top:20px; }
 body, button, input, select, textarea { font-family:"Sora", "Segoe UI", sans-serif; }

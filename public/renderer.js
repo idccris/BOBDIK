@@ -84,7 +84,6 @@ const el = {
   donate: $('donate'),
   build: $('build'),
   buildVersion: $('build-version'),
-  checkUpdates: $('check-updates'),
   settingsToggle: $('settings-toggle'),
   settingsPanel: $('settings-panel'),
   closeToTray: $('close-to-tray'),
@@ -1398,11 +1397,11 @@ async function renderModelCatalog() {
 
     const title = document.createElement('strong');
     title.textContent = m.label;
-    if (m.recommended && m.engine !== 'parakeet') {
+    if ((m.recommended && m.engine !== 'parakeet') || m.key === 'parakeet-ptbr') {
       const pill = document.createElement('span');
       pill.className = 'pill';
       pill.textContent =
-        m.recommended === 'light' ? 'Recommended for lighter PCs' : 'Recommended';
+        m.key === 'parakeet-ptbr' ? 'RECOMENDADO' : m.recommended === 'light' ? 'Recommended for lighter PCs' : 'Recommended';
       title.append(' ', pill);
     }
 
@@ -1899,7 +1898,6 @@ async function init() {
   el.port.value = c.server.port;
   el.filterEnabled.checked = c.filter.enabled;
   el.filterCustom.value = (c.filter.custom || []).join('\n');
-  el.checkUpdates.checked = c.updates.check;
   el.closeToTray.checked = c.tray.closeToTray;
   for (const radio of el.theme.querySelectorAll('input')) {
     radio.checked = radio.value === c.appearance.theme;
@@ -2334,21 +2332,6 @@ el.donate.addEventListener('click', () => window.chatterlayer.openExternal(KOFI_
 document.getElementById('ephemeros-site').addEventListener('click', () =>
   window.chatterlayer.openExternal('https://ephemeros.com.br')
 );
-
-el.checkUpdates.addEventListener('change', async () => {
-  const on = el.checkUpdates.checked;
-  state.config = await window.chatterlayer.updateConfig({
-    updates: { ...state.config.updates, check: on },
-  });
-  if (on) {
-    // Switching it on is a request for an answer now, not tomorrow.
-    refreshUpdate(true);
-  } else {
-    state.update = { state: 'off' };
-    renderUpdate(state.update);
-    log('A verificação automática de atualizações foi desativada.');
-  }
-});
 
 window.chatterlayer.onModelProgress(onModelProgress);
 window.chatterlayer.onEvent(handleEvent);

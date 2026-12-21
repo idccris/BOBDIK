@@ -16,6 +16,8 @@ Em Configurações, **Procurar atualizações** consulta a última release do re
 
 O mecanismo de voz inclui uma cópia de `layer-speech` do LayerKit (licença MIT) com ajuste para caminhos do Windows contendo acentos. Em computadores cuja página de código não represente os caracteres do caminho, instale o BOBDIK em uma pasta com nome simples, como `C:\Users\Public\BOBDIK`.
 
+A janela de legendas fica acima das outras e deixa os cliques passarem para a janela que estiver atrás. Para abri-la ou fechá-la, use o botão no BOBDIK. Como a janela não recebe o mouse, sua posição não pode ser arrastada diretamente.
+
 ## Uso
 
 1. Crie um bot no [Discord Developer Portal](https://discord.com/developers/applications), convide-o para o servidor com permissões de visualizar e conectar a canais de voz e guarde o token em segredo.

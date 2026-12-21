@@ -80,9 +80,15 @@
  translate(document.body);
  const observer=new MutationObserver(records => { for(const r of records) { if(r.type==='characterData') translate(r.target); else for(const n of r.addedNodes) translate(n); } });
  observer.observe(document.body,{subtree:true,childList:true,characterData:true});
- document.getElementById('bobdik-overlay').addEventListener('click', async () => {
-   try { await window.__TAURI__.core.invoke('open_caption_window'); }
-   catch(error) { alert('Não foi possível abrir as legendas: '+String(error)); }
+ document.getElementById('bobdik-overlay').addEventListener('click', async (event) => {
+   const button = event.currentTarget;
+   button.disabled = true;
+   try {
+     const open = await window.__TAURI__.core.invoke('toggle_caption_window');
+     button.textContent = open ? 'Fechar legendas' : 'Abrir legendas';
+     button.setAttribute('aria-pressed', String(open));
+   } catch(error) { alert('Não foi possível alterar a janela de legendas: '+String(error)); }
+   finally { button.disabled = false; }
  });
 })();
 
